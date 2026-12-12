@@ -1,5 +1,7 @@
 # MAIN · GIFTS — Telegram Mini App
 
+[![tests](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml)
+
 Текущий режим: **поиск по нажатию, без фонового трекера и групп**. Интерфейс опубликован: https://main-gifts-miniapp.rareclock21.chatgpt.site . Открывать из кнопки **Mini App** в @MainTRagent, чтобы Telegram передал подписанный вход.
 
 ## Поведение
