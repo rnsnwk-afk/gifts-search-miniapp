@@ -98,7 +98,7 @@ class MembershipTests(unittest.IsolatedAsyncioTestCase):
             self.a.db.execute('INSERT INTO access_links VALUES (?,?,?,0)',('personal',200,time.time()+3600))
         # Raw join handler is registered after the callback and command handlers.
         from telethon.tl import types
-        ev=NS(peer=types.PeerChannel(4229703280),user_id=300,invite=NS(link='personal'))
+        ev=NS(peer=types.PeerChannel(2222222222),user_id=300,invite=NS(link='personal'))
         with patch('subscriptions.api',self.api):await self.bot.handlers[2](ev)
         self.assertTrue(any(m=='declineChatJoinRequest' for m,_ in self.calls))
         self.calls=[];ev.user_id=200

@@ -27,7 +27,7 @@ class ClaimTests(unittest.IsolatedAsyncioTestCase):
         return {'ok':True,'result':{}}
     async def click(self,uid,lid=None):
         async def answer(*args,**kwargs):pass
-        e=SimpleNamespace(chat_id=-1004229703280,sender_id=uid,pattern_match=SimpleNamespace(group=lambda n:str(self.lid if lid is None else lid).encode()),query=SimpleNamespace(query_id=42),answer=answer)
+        e=SimpleNamespace(chat_id=-1002222222222,sender_id=uid,pattern_match=SimpleNamespace(group=lambda n:str(self.lid if lid is None else lid).encode()),query=SimpleNamespace(query_id=42),answer=answer)
         await self.bot.handlers[0](e)
     async def test_only_first_claimant_gets_contact(self):
         with patch.object(ui,'api',self.fake_api):

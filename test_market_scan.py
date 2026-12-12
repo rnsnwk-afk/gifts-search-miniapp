@@ -32,6 +32,9 @@ class MarketScanTests(unittest.IsolatedAsyncioTestCase):
     def known(self,s,*slugs):
         with s.db:
             for slug in slugs:s.db.execute('INSERT OR IGNORE INTO seen VALUES (1,?)',(slug,))
+    def cursor_errors(self,s):
+        row=s.db.execute("SELECT COALESCE(SUM(value),0) FROM request_metrics WHERE name='market_cursor_errors'").fetchone()
+        return row[0]
     async def run_scan(self,s,user,**kwargs):
         with patch('main.active',return_value=True),patch('market_scan.asyncio.sleep',new_callable=AsyncMock):
             await MarketScanner(user,s,lambda g:g,**kwargs).run()
@@ -87,7 +90,7 @@ class MarketScanTests(unittest.IsolatedAsyncioTestCase):
     async def test_failure_keeps_last_completed_baseline_page(self):
         s=self.store(ready=False)
         source=Source({'':(['Old1'],'p2'),'p2':RuntimeError('network')})
-        with self.assertRaises(RuntimeError):await self.run_scan(s,source)
+        await self.run_scan(s,source);self.assertEqual(self.cursor_errors(s),1)
         self.assertEqual(s.db.execute('SELECT full_offset FROM market_scan_state').fetchone()[0],'p2')
         self.assertEqual(s.db.execute('SELECT count(*) FROM seen').fetchone()[0],1)
         self.assertEqual(s.db.execute('SELECT ready FROM collections').fetchone()[0],0)
@@ -99,13 +102,13 @@ class MarketScanTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_cursor_loop_is_rejected(self):
         s=self.store(ready=False);source=Source({'':(['Old'],'p2'),'p2':(['Old'],'p2')})
-        with self.assertRaises(RuntimeError):await self.run_scan(s,source)
+        await self.run_scan(s,source);self.assertEqual(self.cursor_errors(s),1)
         self.assertEqual(s.db.execute('SELECT ready FROM collections').fetchone()[0],0)
 
     async def test_failed_fresh_scan_resumes_before_known_head_can_hide_tail(self):
         s=self.store();self.known(s,'Boundary')
         source=Source({'':(['New1'],'p2'),'p2':RuntimeError('network')})
-        with self.assertRaises(RuntimeError):await self.run_scan(s,source)
+        await self.run_scan(s,source);self.assertEqual(self.cursor_errors(s),1)
         self.assertEqual(s.db.execute('SELECT fast_offset FROM market_scan_state').fetchone()[0],'p2')
         source.pages['p2']=(['New2'],'p3');source.pages['p3']=(['Boundary'],None);source.calls=[]
         await self.run_scan(s,source)
