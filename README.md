@@ -1,6 +1,19 @@
-# MAIN · GIFTS — Telegram Mini App
+<div align="center">
+
+# MAIN · GIFTS
+
+**MAIN · GIFTS: Mini App для поиска коллекционных подарков Telegram**
 
 [![tests](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
+![Telethon](https://img.shields.io/badge/Telethon-26A5E4?logo=telegram&logoColor=white)
+![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+## О проекте
 
 Текущий режим: **поиск по нажатию, без фонового трекера и групп**. Интерфейс опубликован: https://main-gifts-miniapp.rareclock21.chatgpt.site . Открывать из кнопки **Mini App** в @MainTRagent, чтобы Telegram передал подписанный вход.
 
