@@ -12,7 +12,14 @@
 
 <p align="center"><strong>MAIN · GIFTS: Mini App для поиска коллекционных подарков Telegram</strong></p>
 
-<p align="center"><sub>Python · Telethon · aiohttp · SQLite · <a href="LICENSE">MIT</a></sub></p>
+<p align="center">
+  <a href="https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml"><img src="https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Telethon-26A5E4?logo=telegram&logoColor=white" alt="Telethon">
+  <img src="https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white" alt="aiohttp">
+  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+</p>
 
 ## <a><img src="docs/readme/search.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
@@ -105,4 +112,4 @@
   <a href="https://t.me/cunemu"><img src="docs/readme/dm-blue.svg" alt="Написать в Telegram" width="222"></a>
 </p>
 
-[![tests](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
+[Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
