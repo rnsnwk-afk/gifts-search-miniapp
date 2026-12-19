@@ -1,19 +1,20 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 576px)" srcset="docs/readme/compact.svg">
+    <img src="docs/readme/cover.svg" width="100%" alt="MAIN · GIFTS — Поиск подарков в Telegram">
+  </picture>
+</p>
 
-# MAIN · GIFTS
+<p align="center">
+  <a href="#start"><img src="docs/readme/start-blue.svg" alt="Запуск" width="112"></a> &nbsp;
+  <a href="https://github.com/rnsnwk-afk/gifts-search-miniapp/archive/refs/heads/main.zip"><img src="docs/readme/zip.svg" alt="Скачать ZIP" width="147"></a>
+</p>
 
-**MAIN · GIFTS: Mini App для поиска коллекционных подарков Telegram**
+<p align="center"><strong>MAIN · GIFTS: Mini App для поиска коллекционных подарков Telegram</strong></p>
 
-[![tests](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
-![Telethon](https://img.shields.io/badge/Telethon-26A5E4?logo=telegram&logoColor=white)
-![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+<p align="center"><sub>Python · Telethon · aiohttp · SQLite · <a href="LICENSE">MIT</a></sub></p>
 
-</div>
-
-## О проекте
+## <a><img src="docs/readme/search.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
 Текущий режим: **поиск по нажатию, без фонового трекера и групп**. Интерфейс опубликован: https://main-gifts-miniapp.rareclock21.chatgpt.site . Открывать из кнопки **Mini App** в @MainTRagent, чтобы Telegram передал подписанный вход.
 
@@ -44,7 +45,9 @@
 
 Реферер фиксируется при первом запуске по персональной ссылке, саморефералы запрещены. За каждый подтверждённый пакет — 10% TON от цены на отдельный реферальный баланс. Занятия не начисляют бонус второй раз. Вывод TON от 2: заявка резервирует деньги; администратор переводит вручную с комментарием WD-…. Бот проверяет отправку с приёмного кошелька и успешное получение, затем закрывает заявку. Ключа самостоятельной подписи выплат нет. /reject_withdraw ID возвращает резерв неотправленной заявки.
 
-## Запуск
+<a id="start"></a>
+
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Запуск
 
 ```
 .venv/bin/python -m unittest -q
@@ -98,4 +101,8 @@
 
 ---
 
-<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
+<p align="center">
+  <a href="https://t.me/cunemu"><img src="docs/readme/dm-blue.svg" alt="Написать в Telegram" width="222"></a>
+</p>
+
+[![tests](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/gifts-search-miniapp/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
